@@ -3,6 +3,6 @@ packages:
   - "packages/*"
 
 overrides:
-  # miniflare pins undici 7.29.0 (GHSA WebSocket permessage-deflate DoS, fixed in 7.29.1).
-  # Remove once a miniflare release depends on 7.29.1 or later.
-  "miniflare>undici": "7.29.1"
+  # vinext 1.0.0-beta.11 pins @vercel/og 0.8.6, which pins satori 0.16.0 (GHSA fixed in 0.33.5).
+  # Remove once vinext is upgraded to a release that depends on @vercel/og 1.0.3 or later.
+  "@vercel/og>satori": "0.33.5"
