@@ -5,7 +5,7 @@ import {
   type ExecutionReason,
   pricingRateSetV1Schema,
 } from "@stackreplay/schema";
-import { stableStringify } from "./canonical.js";
+import { canonicalDecimal, stableStringify } from "./canonical.js";
 import type { CatalogV1 } from "./catalog.js";
 import { hashCanonicalContent as hash } from "./content-hash.js";
 import {
@@ -35,9 +35,7 @@ function decimalParts(value: string): { n: bigint; scale: number } {
 function decimalFrom(n: bigint, scale: number): string {
   const digits = n.toString().padStart(scale + 1, "0");
   const raw = scale ? `${digits.slice(0, -scale)}.${digits.slice(-scale)}` : digits;
-  return decimalAmountV1Schema.parse(
-    raw.includes(".") ? raw.replace(/0+$/, "").replace(/\.$/, "") : raw,
-  );
+  return decimalAmountV1Schema.parse(canonicalDecimal(raw));
 }
 function multiply(a: string, b: string): string {
   const x = decimalParts(a),

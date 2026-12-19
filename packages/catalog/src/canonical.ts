@@ -22,3 +22,12 @@ export function canonicalize(value: unknown): unknown {
 export function stableStringify(value: unknown): string {
   return JSON.stringify(canonicalize(value));
 }
+
+/** Remove only trailing fractional zeros, keeping the exact digits of the whole part. */
+export function canonicalDecimal(value: string): string {
+  const dot = value.indexOf(".");
+  if (dot === -1) return value;
+  let end = value.length;
+  while (end > dot + 1 && value[end - 1] === "0") end--;
+  return value.slice(0, end === dot + 1 ? dot : end);
+}

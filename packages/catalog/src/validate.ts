@@ -1,6 +1,6 @@
 import { Temporal } from "@js-temporal/polyfill";
 import type { z } from "zod";
-import { stableStringify } from "./canonical.js";
+import { canonicalDecimal, stableStringify } from "./canonical.js";
 import { type CatalogV1, planVersionId } from "./catalog.js";
 import {
   type ModelRuleV1,
@@ -286,8 +286,7 @@ function checkLimits(
         let integerGrowth = 0;
         let scale = 0;
         for (const factor of factors) {
-          const [whole = "0", fractional = ""] = factor.split(".");
-          const fraction = fractional.replace(/0+$/, "");
+          const [whole = "0", fraction = ""] = canonicalDecimal(factor).split(".");
           scale += fraction.length;
           if (whole !== "0" && (whole !== "1" || fraction.length > 0)) integerGrowth += 1;
         }

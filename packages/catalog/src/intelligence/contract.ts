@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { decimalAmountV1Schema, isoDateV1Schema } from "@stackreplay/schema";
 import { z } from "zod";
-import { stableStringify } from "../canonical.js";
+import { canonicalDecimal, stableStringify } from "../canonical.js";
 import { catalogIdV1Schema, pricingBasisV1Schema, rollingWindowV1Schema } from "../schema.js";
 
 /** Research artifacts. This module is deliberately absent from catalog loaders and the root export. */
@@ -369,11 +369,6 @@ export function candidateIdentity(
     .digest("hex")}`;
 }
 
-function canonicalDecimal(amount: string): string {
-  const [whole, fraction] = amount.split(".");
-  const trimmed = fraction?.replace(/0+$/, "");
-  return trimmed ? `${whole}.${trimmed}` : (whole ?? amount);
-}
 export function serializeCandidate(candidate: CandidateChangeV1): string {
   return `${stableStringify(candidate)}\n`;
 }
